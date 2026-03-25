@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Direito Constitucional — Art. 5° CF/88</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   RESET & ROOT
+═══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { height: 100%; }
+
+:root {
+  --navy:       #1a2c4e;
+  --navy-mid:   #2e5090;
+  --navy-pale:  #e8eef8;
+  --gold:       #c9962a;
+  --gold-lt:    #f5e6c0;
+  --red:        #9b2335;
+  --red-pale:   #fdf0f2;
+  --green:      #1d5c3a;
+  --green-pale: #eaf4ee;
+  --slate:      #4a5568;
+  --gray:       #f0f2f5;
+  --gray-bd:    #d1d9e0;
+  --ink:        #1a202c;
+  --white:      #fffef9;
+  --page-bg:    #f8f4ed;
+  --amber:      #92400e;
+  --amber-pale: #fffbeb;
+  --purple:     #4c1d95;
+  --purple-pale:#f5f3ff;
+  --teal:       #0f5156;
+  --teal-pale:  #e6f4f1;
+
+  --font-head: 'Playfair Display', Georgia, serif;
+  --font-body: 'Lora', Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --page-w: 420px;
+  --page-h: 580px;
+  --shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+
+body {
+  font-family: var(--font-body);
+  background: #1a1a2e;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(46,80,144,.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(201,150,42,.08) 0%, transparent 50%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 16px 8px 80px;
+  color: var(--ink);
+  overflow-x: hidden;
+  user-select: none;
+}
+
+/* ═══════════════════════════════════════════
+   HEADER
+═══════════════════════════════════════════ */
+.app-header {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 16px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.app-title {
+  font-family: var(--font-head);
+  font-size: clamp(14px, 3vw, 18px);
+  font-weight: 700;
+  color: rgba(255,255,255,.85);
+  letter-spacing: .02em;
+}
+.app-sub {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--gold);
+  letter-spacing: .15em;
+  margin-top: 2px;
+}
+.page-counter {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(255,255,255,.5);
+  letter-spacing: .08em;
+}
+
+/* ═══════════════════════════════════════════
+   PROGRESS BAR
+═══════════════════════════════════════════ */
+.progress-bar {
+  width: 100%;
+  max-width: 900px;
+  height: 3px;
+  background: rgba(255,255,255,.08);
+  border-radius: 2px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), #e8b84b);
+  border-radius: 2px;
+  transition: width .4s ease;
+}
+
+/* ═══════════════════════════════════════════
+   TOC PANEL
+═══════════════════════════════════════════ */
+.toc-btn {
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.15);
+  color: rgba(255,255,255,.7);
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .1em;
+  cursor: pointer;
+  transition: all .2s;
+}
+.toc-btn:hover { background: rgba(255,255,255,.14); color: #fff; }
+
+.toc-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.65);
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s;
+}
+.toc-overlay.open { opacity: 1; pointer-events: all; }
+
+.toc-panel {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: min(320px, 88vw);
+  background: #111827;
+  border-right: 2px solid var(--gold);
+  z-index: 210;
+  transform: translateX(-100%);
+  transition: transform .3s ease;
+  overflow-y: auto;
+  padding: 24px 0 40px;
+}
+.toc-panel.open { transform: translateX(0); }
+
+.toc-header {
+  padding: 0 20px 16px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  margin-bottom: 12px;
+}
+.toc-title {
+  font-family: var(--font-head);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--white);
+}
+.toc-sub {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--gold);
+  letter-spacing: .15em;
+  margin-top: 3px;
+}
+.toc-section-label {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.3);
+  padding: 10px 20px 4px;
+}
+.toc-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 20px;
+  cursor: pointer;
+  transition: background .15s;
+  border-left: 3px solid transparent;
+}
+.toc-item:hover { background: rgba(255,255,255,.05); }
+.toc-item.active { border-left-color: var(--gold); background: rgba(201,150,42,.08); }
+.toc-num {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--gold);
+  width: 20px;
+  flex-shrink: 0;
+}
+.toc-name {
+  font-size: 12.5px;
+  color: rgba(255,255,255,.7);
+  line-height: 1.3;
+}
+.toc-item.active .toc-name { color: var(--white); }
+
+/* ═══════════════════════════════════════════
+   FLIPBOOK STAGE
+═══════════════════════════════════════════ */
+.stage {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  position: relative;
+}
+
+.nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.15);
+  color: rgba(255,255,255,.7);
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .2s;
+  flex-shrink: 0;
+  touch-action: manipulation;
+}
+.nav-btn:hover { background: rgba(255,255,255,.16); color: #fff; transform: scale(1.05); }
+.nav-btn:active { transform: scale(.95); }
+.nav-btn:disabled { opacity: .25; cursor: default; transform: none; }
+
+/* ── BOOK CONTAINER ── */
+.book-container {
+  position: relative;
+  width: min(var(--page-w), calc(100vw - 130px));
+  aspect-ratio: 420/580;
+  perspective: 1800px;
+  flex-shrink: 0;
+}
+
+/* shadow layers behind book */
+.book-container::before,
+.book-container::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  z-index: -1;
+}
+.book-container::before {
+  width: 94%;
+  height: 100%;
+  background: rgba(0,0,0,.3);
+  filter: blur(20px);
+  bottom: -16px;
+}
+.book-container::after {
+  width: 88%;
+  height: 100%;
+  background: linear-gradient(180deg,rgba(201,150,42,.05),transparent);
+  bottom: -6px;
+}
+
+/* ── PAGE ── */
+.page-wrapper {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  transition: transform .65s cubic-bezier(.645,.045,.355,1);
+  z-index: 1;
+}
+.page-wrapper.turning-forward {
+  animation: turnForward .65s cubic-bezier(.645,.045,.355,1) forwards;
+}
+.page-wrapper.turning-back {
+  animation: turnBack .65s cubic-bezier(.645,.045,.355,1) forwards;
+}
+@keyframes turnForward {
+  0%   { transform: rotateY(0deg); z-index: 10; }
+  50%  { transform: rotateY(-90deg); z-index: 10; }
+  100% { transform: rotateY(-180deg); z-index: 1; }
+}
+@keyframes turnBack {
+  0%   { transform: rotateY(-180deg); z-index: 10; }
+  50%  { transform: rotateY(-90deg); z-index: 10; }
+  100% { transform: rotateY(0deg); z-index: 1; }
+}
+
+.page-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 2px 8px 8px 2px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  background: var(--page-bg);
+}
+.page-face.back {
+  transform: rotateY(180deg);
+  border-radius: 8px 2px 2px 8px;
+}
+
+/* page texture */
+.page-face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 27px,
+      rgba(0,0,0,.025) 27px,
+      rgba(0,0,0,.025) 28px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* page curl shadow on right edge */
+.page-face::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: 18px;
+  background: linear-gradient(to left, rgba(0,0,0,.08), transparent);
+  pointer-events: none;
+  z-index: 1;
+}
+.page-face.back::before {
+  left: 0; right: auto;
+  background: linear-gradient(to right, rgba(0,0,0,.08), transparent);
+}
+
+/* page number tab */
+.page-num-tab {
+  position: absolute;
+  bottom: 12px;
+  right: 14px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--slate);
+  letter-spacing: .08em;
+  z-index: 2;
+}
+.page-face.back .page-num-tab {
+  right: auto;
+  left: 14px;
+}
+
+/* ── PAGE CONTENT SCROLL ── */
+.page-content {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 1;
+  padding-bottom: 28px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gray-bd) transparent;
+}
+.page-content::-webkit-scrollbar { width: 4px; }
+.page-content::-webkit-scrollbar-thumb { background: var(--gray-bd); border-radius: 2px; }
+
+/* ═══════════════════════════════════════════
+   PAGE INNER COMPONENTS
+═══════════════════════════════════════════ */
+
+/* COVER */
+.cover-page {
+  background: linear-gradient(160deg, #1a2c4e 0%, #111827 100%);
+  min-height: 100%;
+  padding: 36px 28px 32px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+.cover-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg, transparent, transparent 30px,
+    rgba(255,255,255,.012) 30px, rgba(255,255,255,.012) 60px
+  );
+}
+.cover-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: .2em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.cover-h1 {
+  font-family: var(--font-head);
+  font-size: clamp(24px, 7vw, 32px);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+.cover-h2 {
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: rgba(255,255,255,.45);
+  margin-bottom: 24px;
+}
+.cover-rule { width: 40px; height: 2px; background: var(--gold); margin-bottom: 24px; }
+.cover-badge {
+  border: 1.5px solid var(--gold);
+  border-radius: 4px;
+  padding: 14px 20px;
+  text-align: center;
+  margin-bottom: 28px;
+  align-self: flex-start;
+}
+.cover-badge-art {
+  font-family: var(--font-head);
+  font-size: 22px;
+  font-weight: 900;
+  color: #fff;
+}
+.cover-badge-sub {
+  font-size: 9px;
+  color: rgba(255,255,255,.45);
+  margin-top: 3px;
+}
+.cover-topics { display: flex; flex-direction: column; gap: 6px; }
+.cover-topic {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 11px;
+  color: rgba(255,255,255,.55);
+  line-height: 1.4;
+}
+.cover-topic::before {
+  content: '';
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+.cover-footer {
+  margin-top: auto;
+  padding-top: 20px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: rgba(255,255,255,.2);
+  letter-spacing: .1em;
+}
+
+/* PAGE HEADER STRIP */
+.p-header {
+  background: var(--navy);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--gold);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.p-sec-num {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 9px; font-weight: 700;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+.p-title {
+  font-family: var(--font-head);
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  flex: 1;
+  line-height: 1.2;
+}
+.p-sub {
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  color: rgba(255,255,255,.35);
+  letter-spacing: .08em;
+}
+
+/* PAGE BODY PADDING */
+.p-body { padding: 14px 16px 8px; }
+
+/* SECTION LABEL */
+.s-label {
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--navy-mid);
+  font-weight: 700;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--gray-bd);
+  margin: 12px 0 10px;
+}
+
+/* ART BOX */
+.art-box {
+  border-left: 3px solid var(--navy-mid);
+  background: var(--navy-pale);
+  border-radius: 0 3px 3px 0;
+  padding: 9px 12px 9px 11px;
+  margin-bottom: 12px;
+}
+.art-lbl {
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--navy-mid);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.art-box p { font-style: italic; font-size: 11.5px; line-height: 1.6; color: var(--ink); }
+.art-box.gold  { border-color: var(--gold);   background: var(--gold-lt); }
+.art-box.gold .art-lbl  { color: var(--amber); }
+.art-box.red   { border-color: var(--red);    background: var(--red-pale); }
+.art-box.red .art-lbl   { color: var(--red); }
+.art-box.green { border-color: var(--green);  background: var(--green-pale); }
+.art-box.green .art-lbl { color: var(--green); }
+.art-box.teal  { border-color: var(--teal);   background: var(--teal-pale); }
+.art-box.teal .art-lbl  { color: var(--teal); }
+.art-box.purple{ border-color: var(--purple); background: var(--purple-pale); }
+.art-box.purple .art-lbl{ color: var(--purple); }
+
+/* COMMENT */
+.cmt {
+  background: var(--amber-pale);
+  border: 1px solid #fcd34d;
+  border-left: 3px solid var(--amber);
+  border-radius: 0 3px 3px 0;
+  padding: 9px 12px;
+  margin: 10px 0;
+}
+.cmt-lbl {
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: .15em;
+  color: var(--amber);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.cmt p { font-size: 11.5px; line-height: 1.6; }
+
+/* CASE */
+.case {
+  background: var(--purple-pale);
+  border: 1px solid #c4b5fd;
+  border-left: 3px solid var(--purple);
+  border-radius: 0 3px 3px 0;
+  padding: 9px 12px;
+  margin: 10px 0;
+}
+.case-lbl {
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: .15em;
+  color: var(--purple);
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+.case-title { font-size: 11.5px; font-weight: 700; color: var(--purple); margin-bottom: 4px; }
+.case p { font-size: 11.5px; line-height: 1.6; }
+
+/* BODY TEXT */
+.bt { font-size: 12px; line-height: 1.7; margin-bottom: 10px; }
+
+/* DATA TABLE */
+.dtbl { width: 100%; border-collapse: collapse; font-size: 10.5px; margin-bottom: 10px; }
+.dtbl thead th {
+  background: var(--navy); color: #fff;
+  padding: 7px 10px; text-align: left;
+  font-family: var(--font-head); font-size: 11px; font-weight: 700;
+}
+.dtbl tbody tr:nth-child(odd)  { background: var(--navy-pale); }
+.dtbl tbody tr:nth-child(even) { background: #fff; }
+.dtbl tbody td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--gray-bd);
+  vertical-align: top;
+  line-height: 1.5;
+}
+.dtbl tbody td:first-child { font-weight: 600; color: var(--navy-mid); }
+.dtbl.red thead th  { background: var(--red); }
+.dtbl.green thead th{ background: var(--green); }
+.dtbl.teal thead th { background: var(--teal); }
+
+/* TWO-COL */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+
+/* INFO CARD */
+.ic {
+  border-radius: 3px; padding: 10px 12px;
+  border: 1px solid var(--gray-bd);
+}
+.ic-title { font-family: var(--font-head); font-size: 11.5px; font-weight: 700; margin-bottom: 4px; }
+.ic p { font-size: 11px; line-height: 1.55; color: var(--slate); }
+.ic.navy  { background: var(--navy-pale);  border-color: var(--navy-mid); }
+.ic.navy .ic-title { color: var(--navy); }
+.ic.red   { background: var(--red-pale);   border-color: var(--red); }
+.ic.red .ic-title  { color: var(--red); }
+.ic.green { background: var(--green-pale); border-color: var(--green); }
+.ic.green .ic-title{ color: var(--green); }
+.ic.gold  { background: var(--gold-lt);    border-color: var(--gold); }
+.ic.gold .ic-title { color: var(--amber); }
+.ic.teal  { background: var(--teal-pale);  border-color: var(--teal); }
+.ic.teal .ic-title { color: var(--teal); }
+.ic.purple{ background: var(--purple-pale);border-color: var(--purple); }
+.ic.purple .ic-title{ color: var(--purple); }
+
+/* PILL */
+.pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 2px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.pill.navy   { background: var(--navy);   color: #fff; }
+.pill.red    { background: var(--red);    color: #fff; }
+.pill.green  { background: var(--green);  color: #fff; }
+.pill.gold   { background: var(--gold);   color: #fff; }
+.pill.purple { background: var(--purple); color: #fff; }
+.pill.teal   { background: var(--teal);   color: #fff; }
+.pill.slate  { background: var(--slate);  color: #fff; }
+
+/* PILARES */
+.pilares { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+.pilar { border-radius: 3px; padding: 10px 8px; text-align: center; }
+.pilar-n { font-family: var(--font-head); font-size: 18px; font-weight: 900; color: #fff; line-height: 1; margin-bottom: 4px; }
+.pilar-t { font-size: 10px; color: rgba(255,255,255,.85); line-height: 1.3; }
+
+/* TIMELINE */
+.tl { display: flex; flex-direction: column; gap: 0; padding: 4px 0; margin-bottom: 10px; }
+.tl-item {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 0;
+  position: relative;
+}
+.tl-item:not(:last-child) .tl-line::after {
+  content: '';
+  position: absolute;
+  left: 11px; top: 30px; bottom: 0;
+  width: 2px;
+  background: var(--gray-bd);
+}
+.tl-line { position: relative; padding-top: 6px; }
+.tl-dot {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 7px; font-weight: 700;
+  color: #fff;
+  position: relative; z-index: 1;
+  margin: 0 auto;
+}
+.tl-content { padding: 6px 0 14px 10px; }
+.tl-year { font-family: var(--font-head); font-size: 12px; font-weight: 700; }
+.tl-desc { font-size: 11px; color: var(--slate); line-height: 1.5; }
+
+/* GARANTIAS GRID */
+.gar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px; }
+.gar-card {
+  border-left: 3px solid var(--teal);
+  background: var(--teal-pale);
+  border-radius: 0 3px 3px 0;
+  padding: 9px 10px;
+}
+.gar-lbl { font-family: var(--font-mono); font-size: 7px; color: var(--teal); font-weight: 700; letter-spacing: .1em; margin-bottom: 3px; }
+.gar-title { font-size: 11px; font-weight: 700; color: var(--teal); margin-bottom: 3px; }
+.gar-card p { font-size: 10.5px; line-height: 1.5; }
+
+/* STEPS */
+.steps { display: flex; flex-direction: column; gap: 0; margin-bottom: 10px; }
+.step { display: grid; grid-template-columns: 28px 1fr; position: relative; }
+.step:not(:last-child) .step-ln::after {
+  content: '';
+  position: absolute;
+  left: 13px; top: 26px; bottom: 0;
+  width: 2px; background: var(--gray-bd);
+}
+.step-ln { position: relative; padding-top: 4px; }
+.step-dot {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--navy-mid);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: 8px; font-weight: 700;
+  position: relative; z-index: 1;
+  margin: 0 auto;
+}
+.step-body { padding: 2px 0 12px 8px; }
+.step-title { font-size: 11.5px; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+.step-desc  { font-size: 11px; color: var(--slate); line-height: 1.55; }
+
+/* VEDACOES */
+.ved-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px; }
+.ved-card {
+  border-left: 3px solid var(--red);
+  background: var(--red-pale);
+  border-radius: 0 3px 3px 0;
+  padding: 9px 10px;
+}
+.ved-lbl { font-family: var(--font-mono); font-size: 7px; color: var(--red); font-weight: 700; margin-bottom: 3px; }
+.ved-title { font-size: 11px; font-weight: 700; color: var(--red); margin-bottom: 3px; }
+.ved-card p { font-size: 10.5px; line-height: 1.5; }
+
+/* MAP — igualdade */
+.map-center-row { display: flex; justify-content: center; margin-bottom: 2px; }
+.map-cbox {
+  background: var(--navy); color: #fff;
+  font-family: var(--font-head); font-size: 11px; font-weight: 700;
+  padding: 8px 20px; border-radius: 3px; text-align: center;
+}
+.map-fork {
+  height: 22px; position: relative;
+  display: flex; justify-content: center;
+}
+.map-fork::before {
+  content: ''; position: absolute;
+  top: 0; left: 50%; transform: translateX(-50%);
+  width: 1px; height: 11px; background: var(--gray-bd);
+}
+.map-fork::after {
+  content: ''; position: absolute;
+  top: 11px; left: calc(25% + 4px); right: calc(25% + 4px);
+  height: 1px; background: var(--gray-bd);
+}
+.map-branches { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.map-branch { display: flex; flex-direction: column; align-items: center; }
+.branch-con { width: 1px; height: 11px; background: var(--gray-bd); }
+.branch-h {
+  width: 100%; padding: 7px 8px; border-radius: 3px;
+  color: #fff; font-family: var(--font-head); font-size: 11px; font-weight: 700;
+  text-align: center; margin-bottom: 6px;
+}
+.branch-h.f { background: var(--navy-mid); }
+.branch-h.m { background: var(--red); }
+.branch-items { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+.branch-item {
+  font-size: 10.5px; padding: 5px 8px;
+  border-radius: 2px; text-align: center; line-height: 1.3;
+}
+.branch-item.f { background: var(--navy-pale); color: var(--navy); }
+.branch-item.m { background: var(--red-pale);  color: var(--red); }
+.map-maxima {
+  background: var(--gold-lt); border: 1px solid var(--gold);
+  border-radius: 3px; padding: 8px 12px;
+  font-size: 10.5px; font-style: italic;
+  text-align: center; color: var(--ink);
+  margin-bottom: 10px;
+}
+
+/* FLUXO DIAMOND */
+.fluxo-wrap { display: flex; flex-direction: column; align-items: center; gap: 0; }
+.fluxo-box {
+  padding: 8px 16px; border-radius: 3px;
+  font-size: 11px; font-weight: 600; text-align: center;
+  width: 100%;
+}
+.fluxo-box.slate { background: var(--slate); color: #fff; }
+.fluxo-box.navy  { background: var(--navy);  color: #fff; }
+.fluxo-box.red   { background: var(--red);   color: #fff; }
+.fluxo-box.green { background: var(--green); color: #fff; }
+.fluxo-box.gold  { background: var(--gold-lt); color: var(--navy); border: 1px solid var(--gold); }
+.fluxo-arr {
+  width: 1px; height: 16px; background: var(--gray-bd); position: relative; flex-shrink: 0;
+}
+.fluxo-arr::after {
+  content: ''; position: absolute;
+  bottom: 0; left: 50%; transform: translateX(-50%);
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 6px solid var(--slate);
+}
+.fluxo-diamond {
+  background: var(--navy); color: #fff;
+  font-size: 10.5px; font-weight: 700;
+  padding: 12px 24px;
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  width: 100%; text-align: center; line-height: 1.3;
+}
+.fluxo-split {
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  gap: 8px; width: 100%; align-items: start; margin: 4px 0;
+}
+.fluxo-split-col { display: flex; flex-direction: column; align-items: center; gap: 0; }
+.fluxo-split-lbl {
+  font-family: var(--font-mono); font-size: 8px; font-weight: 700;
+  letter-spacing: .1em; padding: 2px 6px; border-radius: 2px; margin-bottom: 4px;
+}
+.fluxo-split-lbl.sim { background: var(--red-pale);   color: var(--red); }
+.fluxo-split-lbl.nao { background: var(--green-pale); color: var(--green); }
+.fsub-box {
+  padding: 6px 10px; border-radius: 3px;
+  font-size: 10.5px; font-weight: 600; text-align: center; width: 100%;
+}
+.fsub-box.red   { background: var(--red);   color: #fff; }
+.fsub-box.green { background: var(--green); color: #fff; }
+.fsub-note { font-size: 9.5px; color: var(--slate); text-align: center; margin-top: 3px; font-style: italic; }
+
+/* COMPARATIVO */
+.cmp-tbl { width: 100%; border-collapse: collapse; font-size: 10.5px; margin-bottom: 10px; }
+.cmp-tbl thead th {
+  padding: 8px 10px; font-family: var(--font-head);
+  font-weight: 700; font-size: 11px; color: #fff; text-align: center;
+}
+.cmp-tbl thead th:nth-child(1) { background: var(--green); }
+.cmp-tbl thead th:nth-child(2) { background: var(--slate); width: 70px; }
+.cmp-tbl thead th:nth-child(3) { background: var(--navy-mid); }
+.cmp-tbl tbody tr:nth-child(odd)  { background: var(--gray); }
+.cmp-tbl tbody tr:nth-child(even) { background: #fff; }
+.cmp-tbl tbody td {
+  padding: 7px 8px; border-bottom: 1px solid var(--gray-bd);
+  vertical-align: middle; line-height: 1.4;
+}
+.cmp-tbl tbody td:nth-child(2) {
+  text-align: center; font-family: var(--font-mono); font-size: 7.5px;
+  font-weight: 700; color: var(--slate); letter-spacing: .08em; text-transform: uppercase;
+  background: var(--gray); border-left: 1px solid var(--gray-bd); border-right: 1px solid var(--gray-bd);
+}
+
+/* SINTESE TABLE */
+.syn-tbl { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+.syn-tbl thead th {
+  background: var(--navy); padding: 8px 10px; color: #fff;
+  font-family: var(--font-head); font-size: 11px; font-weight: 700; text-align: left;
+}
+.syn-tbl tbody tr:nth-child(odd)  { background: var(--navy-pale); }
+.syn-tbl tbody tr:nth-child(even) { background: #fff; }
+.syn-tbl tbody td {
+  padding: 7px 10px; border-bottom: 1px solid var(--gray-bd);
+  vertical-align: top; line-height: 1.5;
+}
+.syn-tbl tbody td:first-child { font-weight: 700; color: var(--navy-mid); font-size: 10px; }
+.syn-tbl tbody td:nth-child(2) {
+  font-family: var(--font-mono); font-size: 9px; color: var(--slate); white-space: nowrap;
+}
+
+/* ACCORDION */
+details { border: 1px solid var(--gray-bd); border-radius: 3px; margin-bottom: 7px; overflow: hidden; }
+summary {
+  padding: 8px 12px; cursor: pointer; font-size: 11.5px; font-weight: 600;
+  color: var(--navy); background: var(--gray); list-style: none;
+  display: flex; align-items: center; gap: 7px;
+}
+summary::-webkit-details-marker { display: none; }
+summary::before { content: '▸'; font-size: 9px; transition: transform .2s; flex-shrink: 0; }
+details[open] summary::before { transform: rotate(90deg); }
+details[open] summary { border-bottom: 1px solid var(--gray-bd); }
+.det-body { padding: 10px 12px; font-size: 11px; line-height: 1.65; color: var(--ink); }
+
+/* NOTE */
+.note {
+  font-size: 10px; font-style: italic;
+  color: var(--slate); text-align: center;
+  margin-top: 14px; padding-top: 10px;
+  border-top: 1px solid var(--gray-bd);
+}
+
+/* ═══════════════════════════════════════════
+   BOTTOM NAV (mobile)
+═══════════════════════════════════════════ */
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: rgba(17,24,39,.95);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255,255,255,.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  z-index: 50;
+}
+.bn-info {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: rgba(255,255,255,.45);
+  letter-spacing: .08em;
+  line-height: 1.5;
+}
+.bn-title {
+  font-family: var(--font-head);
+  font-size: 11px;
+  color: rgba(255,255,255,.7);
+  font-weight: 700;
+}
+
+/* ═══════════════════════════════════════════
+   SWIPE HINT
+═══════════════════════════════════════════ */
+.swipe-hint {
+  position: fixed;
+  bottom: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(201,150,42,.9);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: .1em;
+  padding: 6px 16px;
+  border-radius: 20px;
+  z-index: 60;
+  opacity: 1;
+  transition: opacity 1s;
+  pointer-events: none;
+}
+.swipe-hint.hidden { opacity: 0; }
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 600px) {
+  :root { --page-w: 340px; --page-h: 500px; }
+  .nav-btn { width: 36px; height: 36px; font-size: 16px; }
+  .stage { gap: 6px; }
+  .app-title { font-size: 13px; }
+}
+@media (max-width: 400px) {
+  :root { --page-w: 290px; }
+  .nav-btn { width: 32px; height: 32px; font-size: 14px; }
+  .stage { gap: 4px; }
+}
+</style>
+</head>
+<body>
+
+<!-- SWIPE HINT -->
+<div class="swipe-hint" id="swipeHint">← deslize para navegar →</div>
+
+<!-- TOC -->
+<div class="toc-overlay" id="tocOverlay" onclick="closeTOC()"></div>
+<div class="toc-panel" id="tocPanel">
+  <div class="toc-header">
+    <div class="toc-title">Direito Constitucional</div>
+    <div class="toc-sub">Art. 5° — CF/88 · Sumário</div>
+  </div>
+  <div class="toc-section-label">Introdução</div>
+  <div class="toc-item active" onclick="goTo(0);closeTOC()"><span class="toc-num">—</span><span class="toc-name">Capa</span></div>
+  <div class="toc-section-label">Fundamentos</div>
+  <div class="toc-item" onclick="goTo(1);closeTOC()"><span class="toc-num">01</span><span class="toc-name">Princípio da Igualdade</span></div>
+  <div class="toc-item" onclick="goTo(2);closeTOC()"><span class="toc-num">02</span><span class="toc-name">Cláusulas Pétreas</span></div>
+  <div class="toc-item" onclick="goTo(3);closeTOC()"><span class="toc-num">03</span><span class="toc-name">Direitos Fundamentais</span></div>
+  <div class="toc-section-label">Garantias</div>
+  <div class="toc-item" onclick="goTo(4);closeTOC()"><span class="toc-num">04</span><span class="toc-name">Habeas Corpus</span></div>
+  <div class="toc-item" onclick="goTo(5);closeTOC()"><span class="toc-num">05</span><span class="toc-name">Mandado de Segurança</span></div>
+  <div class="toc-item" onclick="goTo(6);closeTOC()"><span class="toc-num">06</span><span class="toc-name">Outras Garantias</span></div>
+  <div class="toc-section-label">Processo e Liberdade</div>
+  <div class="toc-item" onclick="goTo(7);closeTOC()"><span class="toc-num">07</span><span class="toc-name">Prisão e Domicílio</span></div>
+  <div class="toc-item" onclick="goTo(8);closeTOC()"><span class="toc-num">08</span><span class="toc-name">Devido Processo Legal</span></div>
+  <div class="toc-item" onclick="goTo(9);closeTOC()"><span class="toc-num">09</span><span class="toc-name">Vedações Constitucionais</span></div>
+  <div class="toc-section-label">Revisão</div>
+  <div class="toc-item" onclick="goTo(10);closeTOC()"><span class="toc-num">10</span><span class="toc-name">Casos Paradigmáticos STF</span></div>
+  <div class="toc-item" onclick="goTo(11);closeTOC()"><span class="toc-num">11</span><span class="toc-name">Síntese Geral</span></div>
+</div>
+
+<!-- HEADER -->
+<div class="app-header">
+  <div>
+    <div class="app-title">Direito Constitucional — Art. 5° CF/88</div>
+    <div class="app-sub">Material Didático · 2025</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <span class="page-counter" id="pageCounter">1 / 12</span>
+    <button class="toc-btn" onclick="openTOC()">☰ Sumário</button>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:8.3%"></div></div>
+
+<!-- STAGE -->
+<div class="stage">
+  <button class="nav-btn" id="btnPrev" onclick="prevPage()" disabled>‹</button>
+
+  <div class="book-container" id="bookContainer">
+    <!-- Pages injected by JS -->
+  </div>
+
+  <button class="nav-btn" id="btnNext" onclick="nextPage()">›</button>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <button class="nav-btn" onclick="prevPage()" style="width:40px;height:40px;font-size:18px;" id="btnPrev2" disabled>‹</button>
+  <div class="bn-info">
+    <div class="bn-title" id="bnTitle">Capa</div>
+    <div id="bnSub">Direito Constitucional — Art. 5°</div>
+  </div>
+  <button class="nav-btn" onclick="nextPage()" style="width:40px;height:40px;font-size:18px;" id="btnNext2">›</button>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════
+   PAGE CONTENT DEFINITIONS
+═══════════════════════════════════════════ */
+const pages = [
+
+/* 0 — CAPA */
+{ title: 'Capa', sub: 'Direito Constitucional — Art. 5°', html: `
+<div class="page-content">
+<div class="cover-page">
+  <div class="cover-eyebrow">Material Didático · Aula Especial · 2025</div>
+  <h1 class="cover-h1">Direito<br>Constitucional</h1>
+  <p class="cover-h2">Constituição Federal de 1988</p>
+  <div class="cover-rule"></div>
+  <div class="cover-badge">
+    <div class="cover-badge-art">ARTIGO 5°</div>
+    <div class="cover-badge-sub">Direitos e Garantias Fundamentais · 78+ incisos</div>
+  </div>
+  <div class="cover-topics">
+    <div class="cover-topic">Princípio da Igualdade — Formal e Material</div>
+    <div class="cover-topic">Cláusulas Pétreas — Art. 60, §4°</div>
+    <div class="cover-topic">Habeas Corpus — Origem e Modalidades</div>
+    <div class="cover-topic">Mandado de Segurança — Direito Líquido e Certo</div>
+    <div class="cover-topic">Outras Garantias: MI, HD, AP, ADPF</div>
+    <div class="cover-topic">Prisão Ilegal e Inviolabilidade de Domicílio</div>
+    <div class="cover-topic">Devido Processo Legal — Due Process</div>
+    <div class="cover-topic">Vedações Constitucionais</div>
+    <div class="cover-topic">Casos Paradigmáticos do STF</div>
+    <div class="cover-topic">Síntese Geral com Tabela Completa</div>
+  </div>
+  <div class="cover-footer">CF/88 · STF Jurisprudência · Doutrina Constitucional</div>
+</div>
+</div>`},
+
+/* 1 — IGUALDADE */
+{ title: 'Princípio da Igualdade', sub: 'Art. 5°, caput', html: `
+<div class="page-content">
+<div class="p-header"><div class="p-sec-num">1</div><div><div class="p-title">Princípio da Igualdade</div><div class="p-sub">Art. 5°, caput — CF/88</div></div></div>
+<div class="p-body">
+  <div class="art-box"><div class="art-lbl">Art. 5°, caput — CF/88</div><p>Todos são iguais perante a lei, sem distinção de qualquer natureza, garantindo-se aos brasileiros e aos estrangeiros residentes no País a inviolabilidade do direito à vida, à liberdade, à igualdade, à segurança e à propriedade.</p></div>
+  <div class="s-label">Mapa Conceitual</div>
+  <div class="map-center-row"><div class="map-cbox">PRINCÍPIO DA IGUALDADE</div></div>
+  <div class="map-fork"></div>
+  <div class="map-branches">
+    <div class="map-branch"><div class="branch-con"></div><div class="branch-h f">Igualdade FORMAL</div><div class="branch-items"><div class="branch-item f">Igualdade perante a lei</div><div class="branch-item f">Aplicação igual do texto legal</div><div class="branch-item f">Vedação à discriminação</div></div></div>
+    <div class="map-branch"><div class="branch-con"></div><div class="branch-h m">Igualdade MATERIAL</div><div class="branch-items"><div class="branch-item m">Tratar desiguais desigualmente</div><div class="branch-item m">Ações afirmativas</div><div class="branch-item m">Reduzir desigualdades</div></div></div>
+  </div>
+  <div class="map-maxima"><strong>Máxima — Aristóteles:</strong> "Tratar os iguais igualmente e os desiguais na medida de sua desigualdade"</div>
+  <div class="cmt"><div class="cmt-lbl">💬 Doutrina — José Afonso da Silva</div><p>A CF/88 incorporou a igualdade <strong>substancial</strong>: o conteúdo da lei deve ser igualitário, não apenas sua aplicação. Discriminações são válidas quando há <em>correlação lógica</em> entre o fator de distinção e a finalidade buscada.</p></div>
+  <div class="case"><div class="case-lbl">⚖ STF — ADPF 186 (2012)</div><div class="case-title">Cotas Raciais na UnB</div><p>STF declarou constitucional o sistema de cotas por unanimidade. Ações afirmativas concretizam a igualdade material, corrigindo desvantagens históricas. Base da Lei de Cotas (Lei 12.711/2012).</p></div>
+  <div class="two-col">
+    <div class="ic green"><div class="ic-title">✓ Permitidas</div><p>Cotas raciais · Aposentadoria diferenciada · Reservas de vagas para PCD · Proteção à mulher</p></div>
+    <div class="ic red"><div class="ic-title">✕ Vedadas</div><p>Por sexo, raça, cor · Por crença religiosa · Por convicção política · Salário desigual (art. 7°, XXX)</p></div>
+  </div>
+</div>
+</div>`},
+
+/* 2 — CLÁUSULAS PÉTREAS */
+{ title: 'Cláusulas Pétreas', sub: 'Art. 60, §4°', html: `
+<div class="page-content">
+<div class="p-header"><div class="p-sec-num">2</div><div><div class="p-title">Cláusulas Pétreas</div><div class="p-sub">Art. 60, §4° — Limitações ao Poder de Reforma</div></div></div>
+<div class="p-body">
+  <div class="art-box red"><div class="art-lbl">Art. 60, §4° — CF/88</div><p>Não será objeto de deliberação a proposta de emenda tendente a abolir: I – a forma federativa; II – o voto direto, secreto, universal e periódico; III – a separação dos Poderes; IV – os direitos e garantias individuais.</p></div>
+  <div class="s-label">Fluxograma de Análise — PEC</div>
+  <div class="fluxo-wrap">
+    <div class="fluxo-box slate">Proposta de Emenda Constitucional (PEC)</div>
+    <div class="fluxo-arr"></div>
+    <div style="display:flex;justify-content:center;width:100%;padding:6px 0;"><div class="fluxo-diamond">Afeta Cláusula Pétrea?</div></div>
+    <div class="fluxo-split">
+      <div class="fluxo-split-col">
+        <div class="fluxo-split-lbl sim">SIM</div>
+        <div class="fluxo-arr"></div>
+        <div style="display:flex;justify-content:center;width:100%;padding:4px 0;"><div class="fluxo-diamond" style="font-size:9.5px;padding:10px 16px;">Amplia direitos?</div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:3px;"><div class="fluxo-split-lbl sim">NÃO</div><div class="fsub-box red">INCONSTITUCIONAL</div><div class="fsub-note">Não pode abolir</div></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:3px;"><div class="fluxo-split-lbl nao">SIM</div><div class="fsub-box green">PERMITIDO</div><div class="fsub-note">Ampliação válida</div></div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;"><div style="width:1px;height:80px;background:var(--gray-bd);"></div></div>
+      <div class="fluxo-split-col"><div class="fluxo-split-lbl nao">NÃO</div><div class="fluxo-arr"></div><div class="fsub-box green" style="width:100%;">Pode ser aprovada</div><div class="fsub-note">3/5 em 2 turnos</div></div>
+    </div>
+  </div>
+  <div class="s-label">Os 4 Núcleos Imutáveis</div>
+  <div class="pilares">
+    <div class="pilar" style="background:var(--navy);"><div class="pilar-n">I</div><div class="pilar-t">Forma Federativa de Estado</div></div>
+    <div class="pilar" style="background:var(--navy-mid);"><div class="pilar-n">II</div><div class="pilar-t">Voto Direto, Secreto, Universal e Periódico</div></div>
+    <div class="pilar" style="background:var(--red);"><div class="pilar-n">III</div><div class="pilar-t">Separação dos Poderes</div></div>
+    <div class="pilar" style="background:var(--green);"><div class="pilar-n">IV</div><div class="pilar-t">Direitos e Garantias Individuais</div></div>
+  </div>
+  <div class="cmt"><div class="cmt-lbl">💬 Teoria da Dupla Revisão — STF</div><p>Nem duas emendas consecutivas podem suprimir uma cláusula pétrea. A limitação é <strong>material</strong> (conteúdo), não apenas formal. O inciso IV pode alcançar direitos fundamentais fora do art. 5°.</p></div>
+  <div class="case"><div class="case-lbl">⚖ STF — ADI 939 (1993)</div><div class="case-title">IPMF e Anterioridade Tributária</div><p>Primeira vez que o STF declarou inconstitucional emenda por violar cláusula pétrea. Direitos do contribuinte (anterioridade) são garantias individuais — mesmo fora do art. 5°, são pétreas.</p></div>
+  <div class="art-box gold"><div class="art-lbl">Regra de Ouro</div><p>Cláusulas pétreas só podem ser <strong>AMPLIADAS</strong> — jamais abolidas ou reduzidas. A proteção é ao núcleo essencial do direito.</p></div>
+</div>
+</div>`},
+
+/* 3 — DIREITOS FUNDAMENTAIS */
+{ title: 'Direitos Fundamentais', sub: 'Panorama do Art. 5°', html: `
+<div class="page-content">
+<div class="p-header"><div class="p-sec-num">3</div><div><div class="p-title">Direitos Fundamentais</div><div class="p-sub">Panorama do Art. 5° — Estrutura e Características</div></div></div>
+<div class="p-body">
+  <div class="cmt"><div class="cmt-lbl">💬 Estrutura — Ingo Sarlet</div><p>O art. 5° tem <strong>78 incisos e 4 parágrafos</strong>. Os direitos fundamentais têm 4 dimensões: <em>defesa</em> (contra o Estado), <em>prestacional</em> (exigir do Estado), <em>proteção</em> (entre particulares) e <em>processual</em>. O §1° garante aplicação imediata — dispensam regulamentação.</p></div>
+  <div class="s-label">Os 4 Parágrafos Fundamentais</div>
+  <div class="dtbl">
+    <thead><tr><th>§</th><th>Conteúdo</th><th>Impacto</th></tr></thead>
+    <tbody>
+      <tr><td>§1°</td><td>Aplicação imediata dos direitos fundamentais</td><td>Autoaplicáveis — dispensam lei regulamentadora</td></tr>
+      <tr><td>§2°</td><td>Direitos não excluem outros decorrentes de tratados</td><td>Cláusula aberta — rol não é taxativo</td></tr>
+      <tr><td>§3°</td><td>Tratados de DH aprovados em rito especial = EC</td><td>Ex.: Convenção dos Direitos da Pessoa com Deficiência</td></tr>
+      <tr><td>§4°</td><td>Submissão ao Tribunal Penal Internacional</td><td>Crimes contra a humanidade têm jurisdição internacional</td></tr>
+    </tbody>
+  </div>
+  <div class="s-label">Principais Direitos — Incisos</div>
+  <details open><summary>Liberdade de Expressão (inc. IV, V, IX)</summary><div class="det-body">Vedada censura prévia. Direito de resposta proporcional ao agravo. Liberdade de imprensa, artística e intelectual. Não há hierarquia absoluta entre liberdade de expressão e honra — ponderação caso a caso (STF — ADPF 130).</div></details>
+  <details><summary>Privacidade e Intimidade (inc. X, XI, XII)</summary><div class="det-body">Invioláveis a intimidade, a vida privada, a honra e a imagem. Dano moral constitucionalmente garantido. Sigilo das comunicações — interceptação só com ordem judicial para fins de investigação criminal.</div></details>
+  <details><summary>Propriedade e Função Social (inc. XXII, XXIII)</summary><div class="det-body">Propriedade é garantida mas deve atender à função social. Base da desapropriação por interesse público, da reforma agrária e do usucapião. Propriedade intelectual também protegida (inc. XXIX).</div></details>
+  <details><summary>Direito Adquirido (inc. XXXVI)</summary><div class="det-body">A lei não prejudicará o direito adquirido, o ato jurídico perfeito e a coisa julgada. Princípio da irretroatividade da lei. Proteção constitucional da segurança jurídica.</div></details>
+  <div class="case"><div class="case-lbl">⚖ STF — RE 201.819 (Eficácia Horizontal)</div><div class="case-title">Direitos Fundamentais entre Particulares</div><p>Associação excluiu membro sem contraditório. STF determinou que os direitos fundamentais vinculam também relações entre particulares (<em>Drittwirkung</em>). Clubes e associações devem respeitar o due process mesmo nas relações internas.</p></div>
+</div>
+</div>`},
+
+/* 4 — HABEAS CORPUS */
+{ title: 'Habeas Corpus', sub: 'Art. 5°, LXVIII', html: `
+<div class="page-content">
+<div class="p-header"><div class="p-sec-num">4</div><div><div class="p-title">Habeas Corpus</div><div class="p-sub">Art. 5°, LXVIII — Liberdade de Locomoção</div></div></div>
+<div class="p-body">
+  <div class="art-box"><div class="art-lbl">Art. 5°, LXVIII — CF/88</div><p>Conceder-se-á habeas corpus sempre que alguém sofrer ou se achar ameaçado de sofrer violência ou coação em sua liberdade de locomoção, por ilegalidade ou abuso de poder.</p></div>
+  <div class="s-label">Linha do Tempo Histórica</div>
+  <div class="tl">
+    <div class="tl-item"><div class="tl-line"><div class="tl-dot" style="background:var(--gold);">1215</div></div><div class="tl-content"><div class="tl-year" style="color:var(--gold);">1215 — Magna Carta</div><div class="tl-desc">João Sem Terra assina documento limitando o poder real e garantindo liberdades individuais. Origem histórica do HC.</div></div></div>
+    <div class="tl-item"><div class="tl-line"><div class="tl-dot" style="background:var(--navy-mid);">1679</div></div><div class="tl-content"><div class="tl-year" style="color:var(--navy-mid);">1679 — Habeas Corpus Act</div><div class="tl-desc">Lei inglesa específica consolida o instituto no direito positivo.</div></div></div>
+    <div class="tl-item"><div class="tl-line"><div class="tl-dot" style="background:var(--green);">1832</div></div><div class="tl-content"><div class="tl-year" style="color:var(--green);">1832 — Brasil Império</div><div class="tl-desc">Código de Processo Criminal — primeira previsão legal no Brasil.</div></div></div>
+    <div class="tl-item"><div class="tl-line"><div class="tl-dot" style="background:var(--red);">1891</div></div><div class="tl-content"><div class="tl-year" style="color:var(--red);">1891 — Constituição Republicana</div><div class="tl-desc">Primeira previsão constitucional expressa do HC no Brasil.</div></div></div>
+    <div class="tl-item"><div class="tl-line"><div class="tl-dot" style="background:var(--navy);">1988</div></div><div class="tl-content"><div class="tl-year" style="color:var(--navy);">1988 — CF/88, Art. 5°, LXVIII</div><div class="tl-desc">Consagração definitiva. Qualquer pessoa pode impetrar, sem advogado, sem prazo.</div></div></div>
+  </div>
+  <div class="s-label">Modalidades</div>
+  <div class="dtbl"><thead><tr><th>Modalidade</th><th>Cabimento</th><th>Finalidade</th></tr></thead>
+  <tbody>
+    <tr><td>Liberatório (Repressivo)</td><td>Prisão consumada</td><td>Cessar constrangimento ilegal</td></tr>
+    <tr><td>Preventivo (Salvo-conduto)</td><td>Ameaça de prisão</td><td>Evitar constrangimento futuro</td></tr>
+    <tr><td>Suspensivo (Translativo)</td><td>Processo em andamento</td><td>Trancar ação penal ou IP</td></tr>
+  </tbody></div>
+  <div class="case"><div class="case-lbl">⚖ STF — HC 143.641 (2018)</div><div class="case-title">HC Coletivo — Mães Presas</div><p>Primeiro HC coletivo do STF. Determinou substituição de prisão preventiva por domiciliar para mulheres grávidas, puérperas ou mães de crianças até 12 anos. Fundamento: melhor interesse da criança e dignidade humana.</p></div>
+  <div class="cmt"><div class="cmt-lbl">💬 Competência para julgar HC</div><p><strong>STF:</strong> quando ministros de Estado, STJ ou TSE são coatores. <strong>STJ:</strong> quando TJs ou TRFs são coatores. <strong>TJs:</strong> quando juízes de 1ª instância praticam o ato. Qualquer pessoa pode impetrar — sem capacidade postulatória.</p></div>
+</div>
+</div>`},
+
+/* 5 — MANDADO DE SEGURANÇA */
+{ title: 'Mandado de Segurança', sub: 'Art. 5°, LXIX e LXX', html: `
+<div class="page-content">
+<div class="p-header"><div class="p-sec-num">5</div><div><div class="p-title">Mandado de Segurança</div><div class="p-sub">Art. 5°, LXIX e LXX — Direito Líquido e Certo</div></div></div>
+<div class="p-body">
+  <div class="art-box green"><div class="art-lbl">Art. 5°, LXIX — CF/88</div><p>Conceder-se-á mandado de segurança para proteger direito líquido e certo, não amparado por habeas corpus ou habeas data, quando o responsável pela ilegalidade ou abuso de poder for autoridade pública ou agente de pessoa jurídica no exercício de atribuições do Poder Público.</p></div>
+  <div class="s-label">Comparativo — MS × HC</div>
+  <table class="cmp-tbl"><thead><tr><th>Mand. Segurança</th><th>Critério</th><th>Habeas Corpus</th></tr></thead>
+  <tbody>
+    <tr><td>Qualquer dir. líquido e certo</td><td>Objeto</td><td>Liberdade de locomoção</td></tr>
+    <tr><td>Exige advogado</td><td>Legitimidade</td><td>Qualquer pessoa</td></tr>
+    <tr><td>Decadencial: 120 dias</td><td>Prazo</td><td>Imprescritível</td></tr>
+    <tr><td>Prova pré-constituída</td><td>Prova</td><td>Admite dilação</td></tr>
+    <tr><td>Subsidiário (não cabe HC)</td><td>Cabimento</td><td>Especial</td></tr>
+  </tbody></table>
+  <div class="two-col">
+    <div class="ic green"><div class="ic-title">MS Individual — LXIX</div><p>Pessoa física ou jurídica. Prazo: 120 dias do ato. Admite liminar (fumus + periculum). Autoridade coatora identificada.</p></div>
+    <div class="ic teal"><div class="ic-title">MS Coletivo — LXX</div><p>Partidos com representação no Congresso, sindicatos, associações (+ 1 ano). Defende membros sem autorização individual.</p></div>
+  </div>
+  <div class="cmt"><div class="cmt-lbl">💬 Direito Líquido e Certo</div><p>Não é clareza jurídica, mas <strong>demonstrabilidade fática imediata</strong>. Os fatos devem ser comprovados de plano, por prova pré-constituída documental, sem dilação probatória. Um direito juridicamente complexo pode ser objeto de MS se os fatos são incontroversos e documentalmente provados.</p></div>
+  <div class="case"><div class="case-lbl">⚖ STF — MS 32.033 (2013)</div><div class="case-title">Fidelidade Partidária</div><p>Parlamentar que migra de partido sem justa causa perde o mandato — o mandato pertence ao partido. MS foi o instrumento para controle político-constitucional. STF reconheceu fidelidade partidária como pressuposto constitucional implícito.</p></div>
+  <div class="case"><div class="case-lbl">⚖ STF — ADI 4.451 (2010)</div><div class="case-title">Charges e Sátiras na TV</div><p>STF declarou inconstitucional a vedação de sátiras e charges sobre candidatos em período eleitoral. A liberdade de expressão artística integra o núcleo da liberdade de imprensa. Censura prévia é vedada — controle deve ser posterior.</p></div>
+</div>
+</div>`},
+
+/* 6 — OUTRAS GARANTIAS */
+{ title: 'Outras Garantias', sub: 'MI · HD · AP · ADPF', html: `
+<div class="page-content">
+<div class="p-header"><div class="p-sec-num">6</div><div><div class="p-title">Outras Garantias Constitucionais</div><div class="p-sub">MI · HD · Ação Popular · ADPF</div></div></div>
+<div class="p-body">
+  <div class="s-label">Remédios Constitucionais — Quadro Geral</div>
+  <div class="gar-grid">
+    <div class="gar-card"><div class="gar-lbl">Art. 5°, LXVIII</div><div class="gar-title">Habeas Corpus</div><p>Liberdade de locomoção. Qualquer pessoa. Sem prazo.</p></div>
+    <div class="gar-card"><div class="gar-lbl">Art. 5°, LXIX–LXX</div><div class="gar-title">Mandado de Segurança</div><p>Direito líquido e certo. Advogado. 120 dias.</p></div>
+    <div class="gar-card"><div class="gar-lbl">Art. 5°, LXXI</div><div class="gar-title">Mandado de Injunção</div><p>Omissão legislativa que inviabiliza direito constitucional. Lei 13.300/2016.</p></div>
+    <div class="gar-card"><div class="gar-lbl">Art. 5°, LXXII</div><div class="gar-title">Habeas Data</div><p>Acesso e retificação de dados pessoais em bancos de dados públicos.</p></div>
+    <div class="gar-card"><div class="gar-lbl">Art. 5°, LXXIII</div><div class="gar-title">Ação Popular</div><p>Qualquer cidadão (eleitor). Ato lesivo ao patrimônio público. Isento de custas salvo má-fé.</p></div>
+    <div class="gar-card"><div class="gar-lbl">Art. 102, §1°</div><div class="gar-title">ADPF</div><p>Violação de preceito fundamental. Subsidiária. Abrange normas pré-constitucionais.</p></div>
+  </div>
+  <div class="cmt"><div class="cmt-lbl">💬 Mandado de Injunção — Evolução</div><p>O MI passou por 3 fases no STF: (1) <em>não-concretista</em> — só declarava a omissão; (2) <em>concretista individual</em> — fixava solução para o caso; (3) <em>concretista geral</em> — atual, com efeitos gerais (Lei 13.300/2016). Revela tensão entre separação de poderes e efetividade dos direitos.</p></div>
+  <div class="case"><div class="case-lbl">⚖ STF — MI 670, 708 e 712 (2007)</div><div class="case-title">Greve do Servidor Público</div><p>Omissão legislativa de décadas. STF determinou aplicação analógica da Lei de Greve privada (Lei 7.783/1989) aos servidores públicos. Marco da postura concretista geral — Judiciário suprindo lacuna legislativa para garantir efetividade do direito constitucional.</p></div>
+  <div class="case"><div class="case-lbl">⚖ STF — ADPF 54 (2012)</div><div class="case-title">Anencefalia</div><p>STF, por 8×2, decidiu que interrupção de gestação de feto anencéfalo não é aborto. ADPF foi o instrumento adequado — questionava interpretação de norma que violava dignidade, autonomia e saúde. Caso paradigmático sobre limites do poder punitivo e direitos reprodutivos.</p></div>
+</div>
+</div>`},
+
+/* 7 — PRISÃO E DOMICÍLIO */
+{ title: 'Prisão e Domicílio', sub: 'Art. 5°, LXV e XI', html: `
+<div class="page-content">
+<div class="p-header"><div class="p-sec-num">7</div><div><div class="p-title">Prisão Ilegal e Domicílio</div><div class="p-sub">Art. 5°, LXI, LXV, XI e LVI</div></div></div>
+<div class="p-body">
+  <div class="s-label">Fluxograma — Análise da Prisão</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+    <div class="fluxo-wrap">
+      <div class="fluxo-box slate" style="font-size:10.5px;">Prisão Efetuada</div>
+      <div class="fluxo-arr"></div>
+      <div style="display:flex;justify-content:center;width:100%;padding:4px 0;"><div class="fluxo-diamond" style="font-size:9.5px;padding:10px 16px;">Procedimento<br>legal?</div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;margin-top:6px;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:3px;">
+          <div class="fluxo-split-lbl sim">NÃO</div>
+          <div class="fsub-box red" style="font-size:10px;">Prisão ILEGAL</div>
+          <div class="fluxo-arr"></div>
+          <div class="fsub-box" style="background:var(--navy-mid);color:#fff;font-size:9.5px;width:100%;padding:5px 6px;text-align:center;border-radius:3px;font-weight:600;">HC / Relaxamento</div>
+          <div class="fluxo-arr"></div>
+          <div class="fluxo-box gold" style="font-size:9px;padding:5px 6px;">Prova ilícita<br>inadmissível (LVI)</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:3px;">
+          <div class="fluxo-split-lbl nao">SIM</div>
+          <div class="fsub-box green" style="width:100%;font-size:10px;">Prisão Válida</div>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--gray);border:1px solid var(--gray-bd);border-radius:3px;padding:10px;">
+      <div style="font-family:var(--font-mono);font-size:7.5px;font-weight:700;color:var(--red);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;">Causas de Ilegalidade</div>
+      <div class="case" style="margin:0 0 6px;padding:6px 8px;"><p style="font-size:10.5px;">Ausência de mandado judicial</p></div>
+      <div class="case" style="margin:0 0 6px;padding:6px 8px;"><p style="font-size:10.5px;">Violação noturna de domicílio</p></div>
+      <div class="case" style="margin:0 0 6px;padding:6px 8px;"><p style="font-size:10.5px;">Prova obtida ilicitamente (árvore envenenada)</p></div>
+      <div class="case" style="margin:0;padding:6px 8px;"><p style="font-size:10.5px;">Ausência de flagrante ou ordem judicial</p></div>
+    </div>
+  </div>
+  <div class="art-box"><div class="art-lbl">Art. 5°, XI — Inviolabilidade de Domicílio</div><p>A casa é asilo inviolável. Ninguém nela pode penetrar sem consentimento do morador, salvo flagrante, desastre, socorro, ou durante o dia por determinação judicial.</p></div>
+  <div class="dtbl"><thead><tr><th>Hipótese</th><th>Horário</th></tr></thead>
+  <tbody>
+    <tr><td>Consentimento do morador</td><td>Qualquer hora</td></tr>
+    <tr><td>Mandado judicial</td><td>Somente das 6h às 21h*</td></tr>
+    <tr><td>Flagrante delito</td><td>Qualquer hora</td></tr>
+    <tr><td>Desastre / socorro</td><td>Qualquer hora</td></tr>
+  </tbody></div>
+  <p style="font-size:10px;color:var(--slate);font-style:italic;margin-bottom:10px;">* STF — RE 603.616 (Tema 280): mandado somente das 6h às 21h, salvo flagrante.</p>
+  <div class="cmt"><div class="cmt-lbl">💬 Teoria da Árvore Envenenada</div><p>A prova ilícita contamina todas as provas dela derivadas. Se a prisão violou o domicílio, tudo obtido naquele ambiente é imprestável. O STJ admite a <strong>teoria da descoberta inevitável</strong> como temperamento — se a prova seria descoberta por meios lícitos independentes.</p></div>
+  <div class="case"><div class="case-lbl">⚖ STF — RE 603.616 (2015)</div><div class="case-title">Invasão Noturna e Prova Ilícita</div><p>Policiais invadiram domicílio à madrugada sem mandado. STF fixou: entrada forçada sem mandado só é lícita com <strong>fundadas razões</strong> de flagrante, justificadas a posteriori. Suspeita genérica não basta. Todas as provas foram declaradas ilícitas.</p></div>
+</div>
+</div>`},
+
+/* 8 — DEVIDO PROCESSO LEGAL */
+{ title: 'Devido Processo Legal', sub: 'Art. 5°, LIV e LV', html: `
+<div class="page-content">
+<div class="p-header"><div class="p-sec-num">8</div><div><div class="p-title">Devido Processo Legal</div><div class="p-sub">Art. 5°, LIV e LV — Contraditório e Ampla Defesa</div></div></div>
+<div class="p-body">
+  <div class="two-col">
+    <div class="art-box" style="margin-bottom:0;"><div class="art-lbl">Art. 5°, LIV</div><p>Ninguém será privado da liberdade ou de seus bens sem o <strong>devido processo legal</strong>.</p></div>
+    <div class="art-box" style="margin-bottom:0;"><div class="art-lbl">Art. 5°, LV</div><p>Assegurados o <strong>contraditório e ampla defesa</strong>, com os meios e recursos a ela inerentes.</p></div>
+  </div>
+  <div class="s-label" style="margin-top:12px;">Dimensões do Due Process</div>
+  <div class="two-col">
+    <div class="ic navy"><div class="ic-title">Procedimental</div><p>Garante o rito justo: citação, contraditório, ampla defesa, imparcialidade, motivação das decisões. Dimensão clássica.</p></div>
+    <div class="ic purple"><div class="ic-title">Substantivo</div><p>Controla o <em>conteúdo</em> dos atos estatais — mesmo seguindo o rito, lei arbitrária é inconstitucional. Fundamento da proporcionalidade.</p></div>
+  </div>
+  <div class="s-label">Garantias Derivadas do Due Process</div>
+  <div class="steps">
+    <div class="step"><div class="step-ln"><div class="step-dot">1</div></div><div class="step-body"><div class="step-title">Presunção de Inocência — Art. 5°, LVII</div><div class="step-desc">Ninguém é culpado até o trânsito em julgado. Estado tem o ônus da prova. Reafirmado pelo STF em 2019 (ADCs 43/44).</div></div></div>
+    <div class="step"><div class="step-ln"><div class="step-dot">2</div></div><div class="step-body"><div class="step-title">Contraditório — Art. 5°, LV</div><div class="step-desc">Direito de ser ouvido e reagir. Vale para processos judiciais e administrativos. Inclui direito à informação e de influenciar a decisão.</div></div></div>
+    <div class="step"><div class="step-ln"><div class="step-dot">3</div></div><div class="step-body"><div class="step-title">Ampla Defesa — Art. 5°, LV</div><div class="step-desc">Autodefesa + defesa técnica. A ausência de advogado causa nulidade absoluta. Inclui todos os meios legalmente admitidos.</div></div></div>
+    <div class="step"><div class="step-ln"><div class="step-dot">4</div></div><div class="step-body"><div class="step-title">Juiz Natural — Art. 5°, LIII e XXXVII</div><div class="step-desc">Proibição de tribunal de exceção. Competência pré-constituída pela lei. Vedada designação casuística ou posterior ao fato.</div></div></div>
+    <div class="step"><div class="step-ln"><div class="step-dot">5</div></div><div class="step-body"><div class="step-title">Proibição de Prova Ilícita — Art. 5°, LVI</div><div class="step-desc">Inadmissíveis no processo. Teoria dos frutos da árvore envenenada.</div></div></div>
+  </div>
+  <div class="case"><div class="case-lbl">⚖ STF — HC 82.424 — Caso Ellwanger (2003)</div><div class="case-title">Racismo vs. Liberdade de Expressão</div><p>Editor condenado por publicar livros antissemitas. STF, por 8×3, decidiu que o racismo é imprescritível e a liberdade de expressão não ampara discursos de ódio. Pioneiro na aplicação da <strong>ponderação de valores</strong>: Min. Gilmar Mendes usou adequação, necessidade e proporcionalidade em sentido estrito.</p></div>
+</div>
+</div>`},
+
+/* 9 — VEDAÇÕES */
+{ title: 'Vedações Constitucionais', sub: 'Art. 5°, XLVII e XLII–XLIV', html: `
+<div class="page-content">
+<div class="p-header"><div class="p-sec-num">9</div><div><div class="p-title">Vedações Constitucionais</div><div class="p-sub">Penas Vedadas · Crimes Inafiançáveis e Imprescritíveis</div></div></div>
+<div class="p-body">
+  <div class="art-box red"><div class="art-lbl">Art. 5°, XLVII — Penas Vedadas</div><p>Não haverá penas: a) de morte, salvo em caso de guerra declarada; b) de caráter perpétuo; c) de trabalhos forçados; d) de banimento; e) cruéis.</p></div>
+  <div class="s-label">Penas Vedadas — Detalhamento</div>
+  <div class="ved-grid">
+    <div class="ved-card"><div class="ved-lbl">alínea a</div><div class="ved-title">Pena de Morte</div><p>Vedada em tempo de paz. Permitida em guerra declarada (Cod. Penal Militar).</p></div>
+    <div class="ved-card"><div class="ved-lbl">alínea b</div><div class="ved-title">Pena Perpétua</div><p>Vedada. Máximo: 40 anos de cumprimento (art. 75 CP — Pacote Anticrime 2019).</p></div>
+    <div class="ved-card"><div class="ved-lbl">alínea c</div><div class="ved-title">Trabalhos Forçados</div><p>Trabalho do preso é obrigatório mas deve ser remunerado e em condições dignas (art. 39, V, LEP).</p></div>
+    <div class="ved-card"><div class="ved-lbl">alínea e</div><div class="ved-title">Penas Cruéis</div><p>Inclui tortura e maus-tratos. Base constitucional da proibição absoluta de tortura (art. 5°, III).</p></div>
+  </div>
+  <div class="s-label">Crimes Inafiançáveis e Imprescritíveis</div>
+  <div class="dtbl red"><thead><tr><th>Crime</th><th>Base</th><th>Característica</th></tr></thead>
+  <tbody>
+    <tr><td>Racismo</td><td>Art. 5°, XLII</td><td>Inafiançável e <strong>imprescritível</strong></td></tr>
+    <tr><td>Tortura</td><td>Art. 5°, XLIII</td><td>Inafiançável, sem graça ou anistia</td></tr>
+    <tr><td>Tráfico de Drogas</td><td>Art. 5°, XLIII</td><td>Inafiançável, sem graça</td></tr>
+    <tr><td>Terrorismo</td><td>Art. 5°, XLIII</td><td>Inafiançável, sem graça</td></tr>
+    <tr><td>Crimes Hediondos</td><td>Art. 5°, XLIII</td><td>Inafiançável, sem anistia/graça</td></tr>
+    <tr><td>Ação de grupos armados</td><td>Art. 5°, XLIV</td><td>Inafiançável e <strong>imprescritível</strong></td></tr>
+  </tbody></div>
+  <div class="cmt"><div class="cmt-lbl">💬 Atenção — Distinção Crucial (cai em provas)</div><p>Apenas <strong>racismo</strong> e <strong>ação de grupos armados contra a CF</strong> são <em>imprescritíveis</em> (art. 5°, XLII e XLIV). Tortura, tráfico e crimes hediondos são <em>inafiançáveis</em> e <em>insuscetíveis de graça ou anistia</em> — mas <strong>prescrevem normalmente</strong>. Confusão frequente em OAB e concursos.</p></div>
+  <div class="case"><div class="case-lbl">⚖ STF — RE 466.343 (2008)</div><div class="case-title">Depositário Infiel — SV 25</div><p>STF declarou inconstitucional a prisão civil do depositário infiel. Pacto de São José da Costa Rica (art. 7°, §7°) tem status <strong>supralegal</strong> — acima das leis, abaixo da CF. SV 25: "É ilícita a prisão civil de depositário infiel, qualquer que seja a modalidade."</p></div>
+</div>
+</div>`},
+
+/* 10 — CASOS STF */
+{ title: 'Casos Paradigmáticos STF', sub: 'Jurisprudência Essencial', html: `
+<div class="page-content">
+<div class="p-header"><div class="p-sec-num">10</div><div><div class="p-title">Casos Paradigmáticos do STF</div><div class="p-sub">Jurisprudência Essencial — Art. 5° em Ação</div></div></div>
+<div class="p-body">
+  <details open><summary><span class="pill navy">Igualdade</span> ADPF 186 — Cotas na UnB (2012)</summary><div class="det-body">Constitucionalidade das cotas raciais por unanimidade. Ações afirmativas conciliam igualdade formal e material. Base para Lei 12.711/2012 (Lei de Cotas nas universidades federais).</div></details>
+  <details><summary><span class="pill red">Liberdade</span> ADCs 43/44/54 — Presunção de Inocência (2019)</summary><div class="det-body">STF, por 6×5, reafirmou que execução da pena só após trânsito em julgado. Reverteu entendimento de 2016 (HC 126.292). O art. 5°, LVII interpretado literalmente. EC da execução provisória tramita no Congresso.</div></details>
+  <details><summary><span class="pill purple">Privacidade</span> RE 1.055.941 — Dados Fiscais (2019)</summary><div class="det-body">Constitucional o compartilhamento de dados bancários/fiscais pela Receita Federal com o MP sem autorização judicial, para apurar crimes tributários. STF aplicou proporcionalidade: intimidade cede ao interesse público na persecução penal.</div></details>
+  <details><summary><span class="pill teal">Domicílio</span> RE 603.616 — Invasão e Prova (2015)</summary><div class="det-body">Tema 280: entrada forçada em domicílio sem mandado só é lícita com fundadas razões de flagrante, devidamente justificadas. Mera suspeita não basta. Provas de invasão ilegal são inadmissíveis. Impacto direto em casos de tráfico de drogas.</div></details>
+  <details><summary><span class="pill slate">Processo</span> HC 82.424 — Ellwanger (2003)</summary><div class="det-body">Racismo é imprescritível e liberdade de expressão não ampara discurso de ódio. Pioneiro no uso da proporcionalidade (Gilmar Mendes). Colisão entre liberdade de expressão e dignidade/igualdade racial.</div></details>
+  <details><summary><span class="pill gold">Tratados</span> RE 466.343 — Depositário Infiel (2008)</summary><div class="det-body">Tratados de DH têm status supralegal. Proibição de prisão por dívida (exceto alimentos) — Pacto de São José da Costa Rica. SV 25 editada. Marco do diálogo entre direito interno e internacional.</div></details>
+  <details><summary><span class="pill red">Tortura</span> ADPF 153 — Lei de Anistia (2010)</summary><div class="det-body">STF, por 7×2, considerou constitucional a Lei de Anistia de 1979. A CIDH (caso Gomes Lund) determinou que o Brasil investigasse e punisse violações da ditadura — tensão entre direito interno e sistema interamericano de DH.</div></details>
+  <details><summary><span class="pill navy">Greve</span> MI 670, 708, 712 — Servidor Público (2007)</summary><div class="det-body">Omissão legislativa de décadas. STF determinou aplicação analógica da Lei de Greve privada aos servidores públicos. Marco da postura concretista geral do STF em sede de Mandado de Injunção.</div></details>
+</div>
+</div>`},
+
+/* 11 — SÍNTESE */
+{ title: 'Síntese Geral', sub: 'Tabela Completa', html: `
+<div class="page-content">
+<div class="p-header"><div class="p-sec-num">11</div><div><div class="p-title">Síntese Geral</div><div class="p-sub">Tabela Completa — Art. 5° CF/88</div></div></div>
+<div class="p-body">
+  <table class="syn-tbl">
+    <thead><tr><th>Tema</th><th>Base Legal</th><th>Ponto-Chave</th></tr></thead>
+    <tbody>
+      <tr><td>Igualdade Formal e Material</td><td>Art. 5°, caput</td><td>Tratar desiguais na medida de sua desigualdade — ações afirmativas são constitucionais</td></tr>
+      <tr><td>Cláusulas Pétreas</td><td>Art. 60, §4°</td><td>Só podem ser ampliadas — nunca abolidas. Teoria da dupla revisão</td></tr>
+      <tr><td>Aplicabilidade dos DF</td><td>Art. 5°, §§1°–4°</td><td>Aplicação imediata · cláusula aberta · tratados com status de EC (§3°)</td></tr>
+      <tr><td>Eficácia Horizontal</td><td>RE 201.819</td><td>Direitos fundamentais vinculam relações entre particulares</td></tr>
+      <tr><td>Habeas Corpus</td><td>Art. 5°, LXVIII</td><td>Origem: Magna Carta 1215. Qualquer pessoa. Sem prazo.</td></tr>
+      <tr><td>Mandado de Segurança</td><td>Art. 5°, LXIX–LXX</td><td>Direito líquido e certo · prova pré-constituída · 120 dias</td></tr>
+      <tr><td>Mandado de Injunção</td><td>Art. 5°, LXXI</td><td>Omissão legislativa · efeito geral (Lei 13.300)</td></tr>
+      <tr><td>Habeas Data</td><td>Art. 5°, LXXII</td><td>Dados pessoais em bancos públicos</td></tr>
+      <tr><td>Ação Popular</td><td>Art. 5°, LXXIII</td><td>Qualquer cidadão · ato lesivo ao patrimônio público</td></tr>
+      <tr><td>Inviolabilidade Domicílio</td><td>Art. 5°, XI</td><td>Mandado judicial: somente das 6h às 21h (RE 603.616)</td></tr>
+      <tr><td>Prisão Ilegal / Relaxamento</td><td>Art. 5°, LXV</td><td>Vício contamina toda a prova — árvore envenenada</td></tr>
+      <tr><td>Provas Ilícitas</td><td>Art. 5°, LVI</td><td>Inadmissíveis · teoria dos frutos da árvore envenenada</td></tr>
+      <tr><td>Devido Processo Legal</td><td>Art. 5°, LIV</td><td>Procedimental (rito) e Substantivo (conteúdo)</td></tr>
+      <tr><td>Presunção de Inocência</td><td>Art. 5°, LVII</td><td>Até o trânsito em julgado · reafirmado em 2019</td></tr>
+      <tr><td>Contraditório e Ampla Defesa</td><td>Art. 5°, LV</td><td>Judicial e administrativo · defesa técnica obrigatória</td></tr>
+      <tr><td>Penas Vedadas</td><td>Art. 5°, XLVII</td><td>Morte · perpétua · trabalho forçado · banimento · cruéis</td></tr>
+      <tr><td>Crimes Imprescritíveis</td><td>Art. 5°, XLII e XLIV</td><td>Racismo e ação armada contra a CF · (tortura: só inafiançável)</td></tr>
+      <tr><td>Prisão Depositário Infiel</td><td>SV 25 · RE 466.343</td><td>Ilícita · Pacto de São José tem status supralegal</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    Direito Constitucional — Art. 5° CF/88 · CF/1988 · STF Jurisprudência<br>
+    <em>José Afonso da Silva · Gilmar Mendes · Ingo Sarlet · Celso Antônio Bandeira de Mello</em>
+  </div>
+</div>
+</div>`},
+
+];
+
+/* ═══════════════════════════════════════════
+   FLIPBOOK ENGINE
+═══════════════════════════════════════════ */
+let current = 0;
+const total = pages.length;
+let animating = false;
+
+const container = document.getElementById('bookContainer');
+const btnPrev   = document.getElementById('btnPrev');
+const btnNext   = document.getElementById('btnNext');
+const btnPrev2  = document.getElementById('btnPrev2');
+const btnNext2  = document.getElementById('btnNext2');
+const counter   = document.getElementById('pageCounter');
+const progress  = document.getElementById('progressFill');
+const bnTitle   = document.getElementById('bnTitle');
+const bnSub     = document.getElementById('bnSub');
+const tocItems  = document.querySelectorAll('.toc-item');
+
+function buildPage(idx) {
+  const div = document.createElement('div');
+  div.className = 'page-wrapper';
+  div.dataset.idx = idx;
+
+  const front = document.createElement('div');
+  front.className = 'page-face';
+  front.innerHTML = pages[idx].html;
+  front.innerHTML += `<div class="page-num-tab">${idx + 1} / ${total}</div>`;
+
+  const back = document.createElement('div');
+  back.className = 'page-face back';
+  // back face shows hint
+  back.innerHTML = `<div style="height:100%;display:flex;align-items:center;justify-content:center;opacity:.12;font-family:var(--font-head);font-size:18px;color:var(--navy);">←</div>`;
+
+  div.appendChild(front);
+  div.appendChild(back);
+  return div;
+}
+
+function renderPage(idx) {
+  container.innerHTML = '';
+  const pw = buildPage(idx);
+  pw.style.zIndex = 2;
+  container.appendChild(pw);
+  updateUI(idx);
+}
+
+function updateUI(idx) {
+  counter.textContent = `${idx + 1} / ${total}`;
+  progress.style.width = `${((idx + 1) / total) * 100}%`;
+  bnTitle.textContent = pages[idx].title;
+  bnSub.textContent = pages[idx].sub;
+
+  btnPrev.disabled  = idx === 0;
+  btnNext.disabled  = idx === total - 1;
+  btnPrev2.disabled = idx === 0;
+  btnNext2.disabled = idx === total - 1;
+
+  tocItems.forEach((item, i) => item.classList.toggle('active', i === idx));
+}
+
+function nextPage() {
+  if (animating || current >= total - 1) return;
+  animating = true;
+
+  const oldPage = container.querySelector('.page-wrapper');
+  const newPage = buildPage(current + 1);
+
+  // position new page behind
+  newPage.style.zIndex = 1;
+  newPage.style.transform = 'rotateY(0deg)';
+  container.appendChild(newPage);
+
+  // animate old page turning forward
+  oldPage.style.zIndex = 10;
+  oldPage.style.transformOrigin = 'right center';
+  oldPage.classList.add('turning-forward');
+
+  oldPage.addEventListener('animationend', () => {
+    container.removeChild(oldPage);
+    current++;
+    updateUI(current);
+    animating = false;
+  }, { once: true });
+}
+
+function prevPage() {
+  if (animating || current <= 0) return;
+  animating = true;
+
+  const oldPage = container.querySelector('.page-wrapper');
+  const newPage = buildPage(current - 1);
+
+  // position new page already "turned" to the left
+  newPage.style.zIndex = 1;
+  newPage.style.transform = 'rotateY(0deg)';
+  container.insertBefore(newPage, oldPage);
+
+  // slide old page out to the right
+  oldPage.style.zIndex = 10;
+  oldPage.style.transformOrigin = 'left center';
+  oldPage.classList.add('turning-back');
+
+  oldPage.addEventListener('animationend', () => {
+    container.removeChild(oldPage);
+    current--;
+    updateUI(current);
+    animating = false;
+  }, { once: true });
+}
+
+function goTo(idx) {
+  if (idx === current || animating) return;
+  current = idx;
+  renderPage(idx);
+}
+
+/* ── TOC ── */
+function openTOC() {
+  document.getElementById('tocPanel').classList.add('open');
+  document.getElementById('tocOverlay').classList.add('open');
+}
+function closeTOC() {
+  document.getElementById('tocPanel').classList.remove('open');
+  document.getElementById('tocOverlay').classList.remove('open');
+}
+
+/* ── SWIPE / TOUCH ── */
+let touchStartX = 0;
+let touchStartY = 0;
+
+document.addEventListener('touchstart', e => {
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 48) {
+    if (dx < 0) nextPage();
+    else prevPage();
+  }
+}, { passive: true });
+
+/* ── KEYBOARD ── */
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextPage();
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   prevPage();
+});
+
+/* ── SWIPE HINT ── */
+setTimeout(() => {
+  document.getElementById('swipeHint').classList.add('hidden');
+}, 3500);
+
+/* ── INIT ── */
+renderPage(0);
+</script>
+</body>
+</html>
