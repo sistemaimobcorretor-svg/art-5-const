@@ -55,7 +55,7 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: 16px 8px 80px;
+  padding: 16px 8px 76px;
   color: var(--ink);
   overflow-x: hidden;
   user-select: none;
@@ -130,6 +130,69 @@ body {
   transition: all .2s;
 }
 .toc-btn:hover { background: rgba(255,255,255,.14); color: #fff; }
+
+/* ── FULLSCREEN BUTTON ── */
+.fs-btn {
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.15);
+  color: rgba(255,255,255,.7);
+  width: 32px; height: 32px;
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: all .2s;
+  flex-shrink: 0;
+}
+.fs-btn:hover { background: rgba(255,255,255,.14); color: #fff; }
+.fs-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ── FULLSCREEN MODE ── */
+:fullscreen { background: #1a1a2e; }
+:-webkit-full-screen { background: #1a1a2e; }
+
+:fullscreen body,
+:-webkit-full-screen body {
+  min-height: 100vh;
+  justify-content: center;
+  padding: 12px 8px 72px;
+}
+:fullscreen .book-container,
+:-webkit-full-screen .book-container {
+  height: min(calc(100vh - 150px), 90vh);
+  max-width: calc(100vw - 130px);
+  width: auto;
+}
+@media (max-width: 600px) {
+  :fullscreen .stage > .nav-btn,
+  :-webkit-full-screen .stage > .nav-btn { display: none; }
+  :fullscreen .book-container,
+  :-webkit-full-screen .book-container {
+    width: calc(100vw - 20px);
+    height: auto;
+    max-height: calc(100vh - 150px);
+    max-width: none;
+  }
+}
+
+/* toast de entrada em tela cheia */
+.fs-toast {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(.85);
+  background: rgba(201,150,42,.92);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .12em;
+  padding: 10px 22px;
+  border-radius: 24px;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s, transform .3s;
+}
+.fs-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
 .toc-overlay {
   position: fixed;
@@ -244,8 +307,11 @@ body {
 /* ── BOOK CONTAINER ── */
 .book-container {
   position: relative;
-  width: min(var(--page-w), calc(100vw - 130px));
-  aspect-ratio: 420/580;
+  /* Height-driven: ocupa o máximo da altura disponível */
+  height: min(calc(100vh - 210px), 680px);
+  width: auto;
+  aspect-ratio: 420 / 580;
+  max-width: calc(100vw - 130px); /* reserva espaço para botões laterais */
   perspective: 1800px;
   flex-shrink: 0;
 }
@@ -950,16 +1016,48 @@ details[open] summary { border-bottom: 1px solid var(--gray-bd); }
 /* ═══════════════════════════════════════════
    RESPONSIVE
 ═══════════════════════════════════════════ */
-@media (max-width: 600px) {
-  :root { --page-w: 340px; --page-h: 500px; }
-  .nav-btn { width: 36px; height: 36px; font-size: 16px; }
-  .stage { gap: 6px; }
-  .app-title { font-size: 13px; }
+
+/* ── Tablet / desktop médio ── */
+@media (max-width: 860px) {
+  .book-container {
+    height: min(calc(100vh - 200px), 600px);
+    max-width: calc(100vw - 120px);
+  }
 }
-@media (max-width: 400px) {
-  :root { --page-w: 290px; }
-  .nav-btn { width: 32px; height: 32px; font-size: 14px; }
-  .stage { gap: 4px; }
+
+/* ── Mobile: esconde nav lateral, usa swipe + barra inferior ── */
+@media (max-width: 600px) {
+  /* Oculta botões laterais — swipe e bottom-nav cobrem a navegação */
+  .stage > .nav-btn { display: none; }
+
+  .stage {
+    padding: 0 12px;
+    gap: 0;
+  }
+
+  .book-container {
+    /* Preenche quase toda a tela: largura total menos padding */
+    width: calc(100vw - 24px);
+    height: auto;
+    max-width: none;
+    /* Garante que não ultrapasse a altura disponível */
+    max-height: calc(100svh - 160px);
+  }
+
+  body { padding: 12px 0 76px; }
+  .app-header { padding: 0 12px 12px; }
+  .app-title { font-size: 13px; }
+  .progress-bar { margin-bottom: 12px; }
+}
+
+/* ── Mobile muito pequeno ── */
+@media (max-width: 380px) {
+  .book-container {
+    width: calc(100vw - 16px);
+    max-height: calc(100svh - 150px);
+  }
+  body { padding: 8px 0 72px; }
+  .app-header { padding: 0 8px 10px; }
 }
 </style>
 </head>
@@ -1000,11 +1098,18 @@ details[open] summary { border-bottom: 1px solid var(--gray-bd); }
     <div class="app-title">Direito Constitucional — Art. 5° CF/88</div>
     <div class="app-sub">Material Didático · 2025</div>
   </div>
-  <div style="display:flex;align-items:center;gap:10px;">
+  <div style="display:flex;align-items:center;gap:8px;">
     <span class="page-counter" id="pageCounter">1 / 12</span>
     <button class="toc-btn" onclick="openTOC()">☰ Sumário</button>
+    <button class="fs-btn" id="fsBtn" onclick="toggleFullscreen()" title="Tela cheia">
+      <svg id="fsIconExpand" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+      <svg id="fsIconCompress" viewBox="0 0 24 24" style="display:none"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="10" y1="14" x2="3" y2="21"/><line x1="21" y1="3" x2="14" y2="10"/></svg>
+    </button>
   </div>
 </div>
+
+<!-- FULLSCREEN TOAST -->
+<div class="fs-toast" id="fsToast">⛶ Pressione ESC para sair</div>
 
 <!-- PROGRESS -->
 <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:8.3%"></div></div>
@@ -1530,6 +1635,62 @@ document.addEventListener('keydown', e => {
 setTimeout(() => {
   document.getElementById('swipeHint').classList.add('hidden');
 }, 3500);
+
+/* ── FULLSCREEN ── */
+const fsBtn          = document.getElementById('fsBtn');
+const fsIconExpand   = document.getElementById('fsIconExpand');
+const fsIconCompress = document.getElementById('fsIconCompress');
+const fsToast        = document.getElementById('fsToast');
+let fsToastTimer     = null;
+
+function isFullscreen() {
+  return !!(
+    document.fullscreenElement ||
+    document.webkitFullscreenElement ||
+    document.mozFullScreenElement ||
+    document.msFullscreenElement
+  );
+}
+
+function enterFullscreen() {
+  const el = document.documentElement;
+  if (el.requestFullscreen)         el.requestFullscreen();
+  else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+  else if (el.mozRequestFullScreen)    el.mozRequestFullScreen();
+  else if (el.msRequestFullscreen)     el.msRequestFullscreen();
+}
+
+function exitFullscreen() {
+  if (document.exitFullscreen)         document.exitFullscreen();
+  else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+  else if (document.mozCancelFullScreen)  document.mozCancelFullScreen();
+  else if (document.msExitFullscreen)     document.msExitFullscreen();
+}
+
+function toggleFullscreen() {
+  if (isFullscreen()) exitFullscreen();
+  else enterFullscreen();
+}
+
+function showFsToast(msg) {
+  fsToast.textContent = msg;
+  fsToast.classList.add('show');
+  clearTimeout(fsToastTimer);
+  fsToastTimer = setTimeout(() => fsToast.classList.remove('show'), 2200);
+}
+
+function onFullscreenChange() {
+  const full = isFullscreen();
+  fsIconExpand.style.display   = full ? 'none'  : '';
+  fsIconCompress.style.display = full ? ''      : 'none';
+  fsBtn.title = full ? 'Sair da tela cheia' : 'Tela cheia';
+  if (full) showFsToast('⛶  Pressione ESC para sair');
+}
+
+document.addEventListener('fullscreenchange',       onFullscreenChange);
+document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+document.addEventListener('mozfullscreenchange',    onFullscreenChange);
+document.addEventListener('MSFullscreenChange',     onFullscreenChange);
 
 /* ── INIT ── */
 renderPage(0);
